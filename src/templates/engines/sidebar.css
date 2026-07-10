@@ -1,0 +1,24 @@
+/* Sidebar engine geometry: a narrow tinted rail plus a main column (docs/TEMPLATES.md). */
+
+.tpl-sidebar .r-page-sidebar {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+}
+
+.tpl-sidebar .r-rail {
+  width: 32%;
+  flex-shrink: 0;
+  background: var(--r-accent-soft);
+  padding: var(--r-page-pad) 16px var(--r-page-pad) var(--r-page-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--r-section-gap);
+}
+
+.tpl-sidebar .r-body {
+  flex: 1;
+  min-width: 0;
+  padding: var(--r-page-pad) var(--r-page-pad) var(--r-page-pad) 24px;
+  margin-top: 0;
+}

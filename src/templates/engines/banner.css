@@ -1,0 +1,29 @@
+.tpl-banner .r-page-banner {
+  padding: 0;
+}
+
+.tpl-banner .r-banner {
+  background: var(--r-accent-soft);
+  border-bottom: 4px solid var(--r-accent);
+  padding: calc(var(--r-page-pad) * 0.9) var(--r-page-pad);
+}
+
+.tpl-banner .r-banner .r-name {
+  font-size: calc(34px * var(--r-name-size));
+}
+
+.tpl-banner .r-body {
+  padding: 0 var(--r-page-pad) var(--r-page-pad);
+}
+
+.tpl-banner[data-accent-usage='blocks'] .r-banner {
+  background: var(--r-accent);
+}
+
+.tpl-banner[data-accent-usage='blocks'] .r-banner,
+.tpl-banner[data-accent-usage='blocks'] .r-banner .r-name,
+.tpl-banner[data-accent-usage='blocks'] .r-banner .r-job-title,
+.tpl-banner[data-accent-usage='blocks'] .r-banner .r-contact-line,
+.tpl-banner[data-accent-usage='blocks'] .r-banner .r-contact-sep {
+  color: white;
+}

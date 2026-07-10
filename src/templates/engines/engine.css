@@ -1,0 +1,247 @@
+/*
+ * Base rules shared by every layout engine and section renderer. References only the
+ * --r-* custom properties injected by ResumeRoot (docs/TEMPLATES.md § Design). Engine-
+ * specific geometry lives in single.css / sidebar.css; personality lives in the
+ * TemplateDefinition tokens, never here.
+ */
+
+.resume-root {
+  font-family: var(--r-font-body);
+  color: var(--r-ink);
+  line-height: var(--r-line-height);
+  background: white;
+  box-sizing: border-box;
+  --r-page-width: 8.5in;
+  --r-page-height: 11in;
+}
+
+.resume-root * {
+  box-sizing: border-box;
+}
+
+.r-page {
+  padding: var(--r-page-pad);
+  width: var(--r-page-width);
+  min-height: var(--r-page-height);
+}
+
+.resume-root[data-paper-size='a4'] {
+  --r-page-width: 210mm;
+  --r-page-height: 297mm;
+}
+
+.r-header {
+  break-inside: avoid;
+}
+
+.r-name {
+  font-family: var(--r-font-heading);
+  font-weight: var(--r-heading-weight);
+  font-size: calc(26px * var(--r-name-size));
+  margin: 0;
+  color: var(--r-ink);
+}
+
+.r-job-title {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--r-accent);
+  font-weight: 600;
+}
+
+.r-contact-line {
+  margin: 6px 0 0;
+  font-size: 10.5px;
+  color: var(--r-ink-muted);
+}
+
+.r-contact-sep {
+  color: var(--r-ink-muted);
+}
+
+.r-contact-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.r-contact-link:hover {
+  color: var(--r-accent);
+  text-decoration: underline;
+}
+
+.r-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--r-section-gap);
+  margin-top: var(--r-section-gap);
+}
+
+.r-section {
+  break-inside: avoid;
+}
+
+.r-section-heading {
+  font-family: var(--r-font-heading);
+  font-weight: 600;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--r-accent);
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--r-accent-soft);
+}
+
+.resume-root[data-divider='none'] .r-section-heading {
+  border-bottom: none;
+}
+
+.resume-root[data-divider='thick'] .r-section-heading {
+  border-bottom-width: 2px;
+  border-color: var(--r-accent);
+}
+
+.resume-root[data-divider='accent-bar'] .r-section-heading {
+  border-bottom: none;
+  border-left: 3px solid var(--r-accent);
+  padding-left: 8px;
+  padding-bottom: 0;
+}
+
+.r-item-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--r-item-gap);
+}
+
+.r-item-list-tight {
+  gap: calc(var(--r-item-gap) * 0.5);
+}
+
+.r-item {
+  break-inside: avoid;
+}
+
+.r-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.r-item-title {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.r-item-org {
+  font-size: 11.5px;
+  color: var(--r-ink-muted);
+}
+
+.r-item-date {
+  font-size: 10.5px;
+  color: var(--r-ink-muted);
+  white-space: nowrap;
+}
+
+.r-item-location {
+  font-size: 10.5px;
+  color: var(--r-ink-muted);
+  margin: 2px 0 0;
+}
+
+.r-bullets {
+  margin: 4px 0 0;
+  padding-left: 16px;
+  font-size: 11px;
+}
+
+.r-bullets li {
+  margin-bottom: 2px;
+  break-inside: avoid;
+}
+
+.r-summary-text {
+  font-size: 11px;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.r-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.r-skill-group {
+  font-size: 11px;
+}
+
+.r-skill-group-label {
+  font-weight: 600;
+}
+
+.r-skill-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.r-skill-tag {
+  background: var(--r-accent-soft);
+  color: var(--r-accent);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.r-skill-rail-list {
+  margin: 2px 0 0;
+  padding-left: 14px;
+}
+
+/* Header style variants */
+.r-header[data-header-style='centered'] {
+  text-align: center;
+}
+
+.r-header[data-header-style='centered'] .r-contact-line {
+  display: flex;
+  justify-content: center;
+}
+
+.r-header[data-header-style='split'] {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.r-header[data-header-style='split'] .r-contact-line {
+  text-align: right;
+}
+
+.r-header[data-header-style='credential'] .r-name {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+/* Accent-usage creative-level variants (docs/TEMPLATES.md § Creative variation logic) */
+.resume-root[data-accent-usage='none'] .r-section-heading {
+  color: var(--r-ink);
+}
+
+.resume-root[data-accent-usage='blocks'] .r-section-heading {
+  background: var(--r-accent-soft);
+  padding: 4px 8px;
+  border: none;
+}
+
+.resume-root[data-accent-glyphs='true'] .r-section-heading span::before {
+  content: '— ';
+  color: var(--r-accent);
+}

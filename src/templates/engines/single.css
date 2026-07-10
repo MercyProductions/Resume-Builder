@@ -1,0 +1,6 @@
+/* Single-column engine geometry. Base .r-page/.r-body rules in engine.css already produce
+   a single flowing column, so there is little to add here beyond the engine hook. */
+
+.tpl-single .r-page {
+  display: block;
+}

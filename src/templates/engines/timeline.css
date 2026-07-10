@@ -1,0 +1,25 @@
+.tpl-timeline .r-page-timeline {
+  display: block;
+}
+
+.tpl-timeline .r-timeline-body .r-item {
+  position: relative;
+  border-left: 1px solid var(--r-accent-soft);
+  padding-left: 18px;
+}
+
+.tpl-timeline .r-timeline-body .r-item::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--r-accent);
+  border-radius: 999px;
+  background: white;
+}
+
+.tpl-timeline[data-accent-usage='blocks'] .r-section-heading {
+  border-radius: 4px;
+}
